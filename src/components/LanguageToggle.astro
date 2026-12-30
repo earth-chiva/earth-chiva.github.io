@@ -1,0 +1,34 @@
+---
+import { locales, localeUrl, ui, type Locale } from "../i18n";
+
+interface Props {
+  locale: Locale;
+  /** Current path with the locale prefix removed. */
+  path: string;
+}
+
+const { locale, path } = Astro.props;
+---
+
+<div role="group" aria-label={ui[locale].language} class="inline-flex h-10 items-center gap-1 rounded-md border border-border p-1">
+  {
+    locales.map((l) => {
+      const base = "inline-flex h-full w-9 items-center justify-center rounded-sm text-sm font-medium transition-colors";
+      return l === locale ? (
+        <span aria-current="true" lang={l} title={ui[l].languageName} class:list={[base, "bg-primary text-primary-foreground"]}>
+          {l.toUpperCase()}
+        </span>
+      ) : (
+        <a
+          href={localeUrl(l, path)}
+          hreflang={l}
+          lang={l}
+          title={ui[l].languageName}
+          class:list={[base, "hover:bg-accent hover:text-accent-foreground"]}
+        >
+          {l.toUpperCase()}
+        </a>
+      );
+    })
+  }
+</div>

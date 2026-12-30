@@ -1,0 +1,38 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  image: string;
+  name: string;
+  details?: string[];
+}
+
+const images = import.meta.glob<{ default: ImageMetadata }>("../assets/students/*", { eager: true });
+
+const { image, name, details = [] } = Astro.props;
+const photo = images[`../assets/students/${image}`].default;
+---
+
+<div class="flex flex-col items-center justify-center md:flex-row">
+  <div class="p-4">
+    <Image class="w-40 rounded-full" src={photo} alt={name} width={160} height={160} />
+  </div>
+  <div class="flex flex-col">
+    <div class="flex max-w-lg flex-row">
+      <p class="m-0! text-xl font-bold">{name}</p>
+    </div>
+    {
+      details.map((line) => (
+        <div class="flex max-w-lg flex-row">
+          <p class="my-0! text-base font-medium">{line}</p>
+        </div>
+      ))
+    }
+    <div class="flex max-w-lg flex-row">
+      <blockquote class="my-0! text-sm font-medium [&_p]:my-0! [&_p]:before:content-none [&_p]:after:content-none">
+        <slot />
+      </blockquote>
+    </div>
+  </div>
+</div>

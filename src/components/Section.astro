@@ -1,0 +1,13 @@
+---
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<section class="prose dark:prose-invert prose-strong:text-inherit min-w-full place-items-center justify-center pt-3 pb-5">
+  <h2>{title}</h2>
+  <div role="none" class="h-px w-full shrink-0 bg-border"></div>
+  <slot />
+</section>
